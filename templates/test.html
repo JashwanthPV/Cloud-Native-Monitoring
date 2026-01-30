@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Model Testing</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .plotly-chart {
+            margin: 20px auto;
+            width: 80%;
+        }
+        .btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            background-color: #1f77b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #145a8a;
+        }
+    </style>
+</head>
+<body>
+    <h2>KMeans Clustering Silhouette Score</h2>
+    <div class="plotly-chart">{{ sil_plot | safe }}</div>
+
+    <h2>Bayes Classification Confusion Matrix</h2>
+    <div class="plotly-chart">{{ cm_plot | safe }}</div>
+
+    <br><br>
+    <button class="btn" onclick="window.location.href='/predict'">Back to Predictions</button>
+    <button class="btn" onclick="window.location.href='/history'">View Silhouette History</button>
+
+</body>
+</html>

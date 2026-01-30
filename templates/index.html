@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Monitoring</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        .plotly-graph-div {
+            margin: auto;
+            width: 50%;
+            background-color: rgba(151, 128, 128, 0.1);
+            padding: 20px;
+        }
+        .container {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        .alert {
+            margin-top: 20px;
+            color: white;
+            background-color: red;
+            padding: 10px;
+            display: inline-block;
+            border-radius: 5px;
+        }
+        .monitor-button {
+            margin-top: 10px;
+            padding: 8px 16px;
+            font-size: 14px;
+            background-color: #1f77b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .monitor-button:hover {
+            background-color: #145a8a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>System Monitoring</h1>
+        <div id="cpu-gauge" class="plotly-graph-div"></div>
+        <button class="monitor-button" onclick="window.location.href='/processes'">View Running Applications</button>
+
+        <div id="mem-gauge" class="plotly-graph-div"></div>
+        <button class="monitor-button" onclick="window.location.href='/processes'">View Running Applications</button>
+
+        <div id="alert-box" class="alert" style="display: none;">Anomaly detected: consider scaling resources!</div>
+    </div>
+
+    <script>
+        const config = { displaylogo: false };
+
+        function getGauge(title, value) {
+            return {
+                type: "indicator",
+                mode: "gauge+number",
+                value: value,
+                title: { text: title },
+                gauge: {
+                    axis: { range: [0, 100] },
+                    bar: { color: "#1f77b4" },
+                    steps: [
+                        { range: [0, 50], color: "#d9f0a3" },
+                        { range: [50, 85], color: "#ffeb84" },
+                        { range: [85, 100], color: "#ff5f5f" }
+                    ],
+                    threshold: {
+                        line: { color: "red", width: 4 },
+                        thickness: 0.75,
+                        value: value
+                    }
+                }
+            };
+        }
+
+        async function updateGauges() {
+            const res = await fetch("/api/metrics");
+            const data = await res.json();
+
+            const cpu = getGauge("CPU Utilization", data.cpu);
+            const mem = getGauge("Memory Utilization", data.mem);
+
+            Plotly.react("cpu-gauge", [cpu], {}, config);
+            Plotly.react("mem-gauge", [mem], {}, config);
+
+            document.getElementById("alert-box").style.display = data.anomaly === 1 ? "inline-block" : "none";
+        }
+
+        setInterval(updateGauges, 5000);
+        updateGauges();
+    </script>
+</body>
+</html>

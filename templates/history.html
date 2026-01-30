@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Silhouette Score History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            background-color: #1f77b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            background-color: #145a8a;
+        }
+    </style>
+</head>
+<body>
+    <h2>Silhouette Score History</h2>
+
+    <!-- Plotly graph injected from Flask -->
+    {{ plot | safe }}
+
+    <br><br>
+    <button class="btn" onclick="window.location.href='/test'">Back to Test</button>
+</body>
+</html>

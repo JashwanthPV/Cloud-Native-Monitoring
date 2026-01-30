@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+        }
+        th, td {
+            border: 1px solid #999;
+            padding: 10px;
+        }
+        th {
+            background-color: #28a745;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f3f3f3;
+        }
+        .btn {
+            margin-top: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            background-color: #1f77b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #145a8a;
+        }
+    </style>
+</head>
+<body>
+    <h2>Prediction of Application Success/Failure</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Application Name</th>
+            <th>Predicted Success (%)</th>
+            <th>Predicted Failure (%)</th>
+            <th>Cluster Label (KMeans)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in predictions %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.success }}</td>
+            <td>{{ p.failure }}</td>
+            <td>{{ p.kmeans_label }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+    
+        <!-- Add this below your existing buttons inside prediction.html -->
+<div class="btn-group">
+    <button class="btn" onclick="window.location.href='/processes'">Back to Processes</button>
+    <button class="btn" onclick="window.location.href='/download_csv'">Download CSV</button>
+    <button class="btn" onclick="window.location.href='/test'">Test</button> <!-- NEW -->
+</div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'cloud_native_monitor'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['localhost:5000']
